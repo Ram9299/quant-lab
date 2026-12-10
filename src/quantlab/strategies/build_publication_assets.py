@@ -4,7 +4,6 @@ import json
 from pathlib import Path
 from typing import Any
 
-
 STUDY_SPECS: dict[str, dict[str, str]] = {
     "pairs-trading": {
         "module": "quantlab.strategies.study1_pairs",
@@ -215,8 +214,8 @@ def _make_notebook(payload: dict[str, Any], spec: dict[str, str]) -> dict[str, A
                     "name": "stdout",
                     "output_type": "stream",
                     "text": [
-                        f"Loaded {len(payload['equity_series'])} OOS equity observations and "
-                        f"{len(payload['rolling_sharpe'])} rolling Sharpe points for interactive Plotly rendering.\n"
+                        (f"Loaded {len(payload['equity_series'])} OOS equity observations and "
+                        f"{len(payload['rolling_sharpe'])} rolling Sharpe points for interactive Plotly rendering.\n")
                     ],
                 }
             ],

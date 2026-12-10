@@ -1,5 +1,7 @@
 from pathlib import Path
+
 import duckdb
+
 from quantlab.core.config import settings
 
 SCHEMA_DDL = """

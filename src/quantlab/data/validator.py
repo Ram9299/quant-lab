@@ -1,8 +1,10 @@
 import json
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
+
 import polars as pl
+
 from quantlab.core.config import settings
 
 
@@ -65,7 +67,7 @@ def append_etl_audit_log(
     target = log_path or settings.etl_audit_log_path
     target.parent.mkdir(parents=True, exist_ok=True)
     record = {
-        "ts_utc": datetime.now(timezone.utc).isoformat(),
+        "ts_utc": datetime.now(UTC).isoformat(),
         "source": source,
         "symbols": symbols,
         "start": start,

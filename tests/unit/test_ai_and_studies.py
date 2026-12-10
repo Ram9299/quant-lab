@@ -7,7 +7,6 @@ from pathlib import Path
 
 import duckdb
 import numpy as np
-import pytest
 
 from quantlab.ai.drift_diagnostics import (
     DriftDiagnosticRequest,

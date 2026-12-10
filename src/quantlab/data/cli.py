@@ -1,6 +1,8 @@
 from pathlib import Path
+
 import polars as pl
 import typer
+
 from quantlab.core.config import settings
 from quantlab.data.catalog import get_duckdb_connection, init_analytical_catalog
 from quantlab.data.connectors import (

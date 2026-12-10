@@ -1,10 +1,12 @@
 import lzma
 import struct
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
+
 import httpx
 import polars as pl
 import yfinance as yf
+
 from quantlab.core.config import settings
 
 
@@ -42,8 +44,8 @@ def fetch_yahoo_bars(symbols: list[str], start: str, end: str) -> pl.DataFrame:
         for row in pdf.itertuples(index=False):
             dt = getattr(row, date_col).to_pydatetime()
             if dt.tzinfo is None:
-                dt = dt.replace(tzinfo=timezone.utc)
-            ts_ns = int(dt.astimezone(timezone.utc).timestamp() * 1_000_000_000)
+                dt = dt.replace(tzinfo=UTC)
+            ts_ns = int(dt.astimezone(UTC).timestamp() * 1_000_000_000)
             close_val = float(row.Close)
             adj_close = float(getattr(row, "Adj_Close", close_val) if hasattr(row, "Adj_Close") else close_val)
             adj_factor = (adj_close / close_val) if close_val > 0 else 1.0
@@ -89,7 +91,7 @@ def fetch_fred_macro(series_ids: list[str], start: str, end: str) -> pl.DataFram
         for obs in resp.json().get("observations", []):
             if obs.get("value") in {None, "."}:
                 continue
-            rt_start = datetime.strptime(obs["realtime_start"], "%Y-%m-%d").replace(tzinfo=timezone.utc)
+            rt_start = datetime.strptime(obs["realtime_start"], "%Y-%m-%d").replace(tzinfo=UTC)
             rows.append(
                 {
                     "series_id": series_id.upper(),
@@ -106,8 +108,8 @@ def fetch_fred_macro(series_ids: list[str], start: str, end: str) -> pl.DataFram
 def fetch_dukascopy_fx_hourly(symbols: list[str], start: str, end: str) -> pl.DataFrame:
     """Fetch Dukascopy hourly FX bid candles (.bi5 LZMA binary) with UTC ns timestamps."""
     ingested_ns = _now_ns()
-    start_dt = datetime.strptime(start, "%Y-%m-%d").replace(tzinfo=timezone.utc)
-    end_dt = datetime.strptime(end, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+    start_dt = datetime.strptime(start, "%Y-%m-%d").replace(tzinfo=UTC)
+    end_dt = datetime.strptime(end, "%Y-%m-%d").replace(tzinfo=UTC)
     rows = []
 
     for sym in symbols:

@@ -5,7 +5,7 @@ import json
 import math
 import subprocess
 from dataclasses import asdict
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -46,12 +46,12 @@ def _clean_float(val: float | np.floating[Any]) -> float | None:
 
 
 def _deterministic_run_id(strategy_id: str, seed: int) -> str:
-    digest = hashlib.sha256(f"{strategy_id}:{seed}:v1".encode("utf-8")).hexdigest()
+    digest = hashlib.sha256(f"{strategy_id}:{seed}:v1".encode()).hexdigest()
     return f"{digest[:8]}-{digest[8:12]}-4{digest[13:16]}-a{digest[17:20]}-{digest[20:32]}"
 
 
 def _oos_dates(n_days: int, start_date: str = "2024-01-02") -> list[str]:
-    base = datetime.fromisoformat(start_date).replace(tzinfo=timezone.utc)
+    base = datetime.fromisoformat(start_date).replace(tzinfo=UTC)
     dates: list[str] = []
     cur = base
     while len(dates) < n_days:
