@@ -1,5 +1,8 @@
 ﻿# Open-Source Quantitative Research & Backtesting Lab (`quant-lab`)
 
+**Live Research Publication Hub:** https://ram9299.github.io/quant-lab/  
+**CI/CD Status:** https://github.com/Ram9299/quant-lab/actions
+
 An end-to-end, modular quantitative research platform, bias-hardened event-driven backtesting engine, and live paper-trading telemetry dashboard. Built to enforce institutional research hygiene—strict point-in-time data isolation, realistic market friction accounting, and continuous live-vs-backtest execution drift monitoring.
 
 ## Core Architecture
@@ -28,4 +31,5 @@ Copy `.env.example` to `.env` and configure `CORS_ORIGINS`, your Alpaca Paper AP
 ```bash
 cp .env.example .env
 ```
+
 

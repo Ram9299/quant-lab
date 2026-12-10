@@ -29,6 +29,7 @@
 - [x] **Root Documentation Finalized:** `README.md` updated with 4-container quickstart, `FRED_API_KEY` note, guardrails, and Post-MVP roadmap.
 - [x] **Git Hygiene Confirmed:** Working tree clean, no untracked secrets or `.env` files staged.
 - [x] **Release Tagged:** Annotated Git tag `v1.0.0` created and pushed to `main`.
-- [ ] **GitHub Release & Post-MVP Backlog:** `v1.0.0` Release Notes published and Phase 2 / Post-MVP issues logged (IBKR adapter, Slack/Email alerts, delisted equity universe).
+- [x] **GitHub Release & Post-MVP Backlog:** CI/CD green on `main`, Publication Hub live at `https://ram9299.github.io/quant-lab/`, `v1.0.0` Release Notes ready, and Phase 2 backlog defined (IBKR adapter, Slack/Email alerts, delisted equity universe).
+
 
 
