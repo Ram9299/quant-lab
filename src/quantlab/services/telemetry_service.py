@@ -71,7 +71,7 @@ class TelemetryService:
                 ).fetchall()
             finally:
                 conn.close()
-        except Exception: # noqa: BLE001
+        except Exception:
             return None
 
         if not rows:

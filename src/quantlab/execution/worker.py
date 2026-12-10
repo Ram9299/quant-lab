@@ -122,7 +122,7 @@ def run_worker(
         except KillSwitchTrippedError as exc:
             logger.error("worker_kill_switch_tripped", strategy_id=strategy_id, reason=exc.detail)
             break
-        except Exception as exc: # noqa: BLE001
+        except Exception as exc:
             logger.warning("worker_reconnecting", error=str(exc), backoff_sec=backoff)
             time.sleep(backoff)
             backoff = min(backoff * 2.0, 30.0)
