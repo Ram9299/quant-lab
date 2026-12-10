@@ -1,0 +1,71 @@
+# Deterministic Research & Experiment Configuration
+random_seed: 42
+
+# Strict non-overlapping splits enforced across Studies 1, 2, and 4
+splits:
+  train:
+    start: "2016-01-01"
+    end: "2021-12-31"
+  validation:
+    start: "2022-01-01"
+    end: "2023-12-31"
+  oos:
+    start: "2024-01-01"
+    end: "2025-12-31"
+
+# Study-specific asset universes & hyperparameters
+studies:
+  study_1_pairs:
+    strategy_id: "pairs-coint-v1"
+    source: "yahoo"
+    asset_class: "equity"
+    timeframe: "1d"
+    pairs:
+      - ["KO", "PEP"]
+      - ["XOM", "CVX"]
+      - ["V", "MA"]
+    cointegration_pvalue_max: 0.05
+    max_half_life_days: 30
+    zscore_entry: 2.0
+    zscore_exit: 0.5
+    zscore_stop: 4.0
+
+  study_2_vol_regimes:
+    strategy_id: "vol-hmm-v1"
+    source: "yahoo"
+    asset_class: "equity"
+    timeframe: "1d"
+    symbols: ["SPY", "QQQ", "TLT"]
+    macro_series: ["VIXCLS", "FEDFUNDS"]
+    target_annual_vol: 0.12
+    max_leverage: 1.5
+    hmm_states: 2
+    ewma_fallback_window: 20
+
+  study_3_microstructure:
+    strategy_id: "l2-ofi-v1"
+    source: "binance"
+    asset_class: "crypto"
+    symbols: ["BTCUSDT", "ETHUSDT"]
+    depth_levels: 10
+    imbalance_top_k: 5
+    lookback_days: 30
+    horizon_sec: 10
+    imbalance_threshold: 0.35
+
+  study_4_portfolio:
+    strategy_id: "hrp-alloc-v1"
+    source: "yahoo"
+    asset_class: "equity"
+    timeframe: "1d"
+    symbols: ["SPY", "QQQ", "IWM", "EFA", "EEM", "TLT", "IEF", "GLD", "VNQ", "DBC"]
+    rebalance_freq: "monthly"
+    cov_lookback_days: 252
+    linkage_method: "single"
+
+# AI Diagnostics & Fallback Guardrails
+ai_diagnostics:
+  mode: "deterministic" # "deterministic" | "llm_with_fallback"
+  llm_timeout_sec: 2.5
+  cache_ttl_sec: 300
+  max_daily_spend_usd: 1.00

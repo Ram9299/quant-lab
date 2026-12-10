@@ -1,0 +1,55 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "*.qmd"
+    - "*.md"
+    - "!*.ipynb"
+  resources:
+    - "tearsheets/*.json"
+    - "*.ipynb"
+
+execute:
+  enabled: false
+
+website:
+  title: "Quant Lab — Research Hub"
+  description: "Open-Source Quantitative Research & Backtesting Lab"
+  navbar:
+    pinned: true
+    left:
+      - text: "Studies"
+        menu:
+          - text: "Study 01 — Pairs Trading"
+            href: pairs-trading.md
+          - text: "Study 02 — Volatility Regimes"
+            href: volatility-regimes.md
+          - text: "Study 03 — L2 Order-Book Imbalance"
+            href: l2-orderbook-imbalance.md
+          - text: "Study 04 — HRP Allocation"
+            href: hrp-allocation.md
+      - text: "Architecture"
+        href: architecture.md
+      - text: "Live Telemetry"
+        href: "http://localhost:5173"
+        target: "_blank"
+    right:
+      - icon: github
+        href: "https://github.com/your-org/quant-lab"
+        aria-label: "GitHub Repository"
+  page-footer:
+    center: "Open-Source Quantitative Research & Backtesting Lab — Reproducible down to the commit."
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    css: styles/hub.css
+    html-math-method: katex
+    toc: true
+    toc-location: left
+    toc-depth: 3
+    code-copy: true
+    smooth-scroll: true
+    anchor-sections: true

@@ -1,0 +1,56 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file: .env
+    environment:
+      DUCKDB_PATH: /app/data/lake/catalog.duckdb
+      PARQUET_LAKE_DIR: /app/data/lake
+      STATE_DB_URL: sqlite:////app/data/state/telemetry.db
+      CORS_ORIGINS: http://localhost:5173,http://localhost:8080
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data/lake:/app/data/lake:ro
+      - ./data/state:/app/data/state
+    restart: unless-stopped
+
+  paper-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["python", "-m", "quantlab.execution.worker", "--strategy", "pairs-coint-v1", "--dry-run", "--interval", "30"]
+    env_file: .env
+    environment:
+      DUCKDB_PATH: /app/data/lake/catalog.duckdb
+      STATE_DB_URL: sqlite:////app/data/state/telemetry.db
+    volumes:
+      - ./data/lake:/app/data/lake:ro
+      - ./data/state:/app/data/state
+    depends_on:
+      - api
+    restart: always
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: http://localhost:8000
+        VITE_PUBLICATION_HUB_URL: http://localhost:4200
+        VITE_GITHUB_REPO_URL: https://github.com/quant-lab/quant-lab
+    ports:
+      - "8080:8080"
+      - "5173:8080"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  publication-hub:
+    image: nginx:1.27-alpine
+    ports:
+      - "4200:80"
+    volumes:
+      - ./notebooks/_site:/usr/share/nginx/html:ro
+    restart: unless-stopped

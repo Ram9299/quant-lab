@@ -1,0 +1,52 @@
+name: Backend CI & Publication Hub
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  quality-and-bias-gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Secret Scan (Gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Dependencies
+        run: pip install --upgrade pip && pip install -e ".[dev]"
+
+      - name: Lint (Ruff)
+        run: ruff check src tests
+
+      - name: Run Anti-Bias, Cost Reconciliation & API Tests
+        run: pytest --cov=src/quantlab --cov-report=term-missing -v
+
+      - name: Verify OpenAPI Spec Export
+        run: python -c "import json; from quantlab.main import app; open('docs/openapi.json', 'w').write(json.dumps(app.openapi(), indent=2))"
+
+  publish-portal:
+    needs: quality-and-bias-gates
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: quarto-dev/quarto-actions/setup@v2
+      - name: Render Publication Hub
+        run: quarto render notebooks/ --output-dir _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4

@@ -1,0 +1,116 @@
+.card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.title {
+  margin: 0;
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 600;
+}
+
+.subtitle {
+  margin: 2px 0 0 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-secondary);
+}
+
+.toggleBtn,
+.retryBtn {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.toggleBtn:hover,
+.retryBtn:hover {
+  border-color: var(--accent-primary);
+}
+
+.body {
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.skeleton {
+  height: 300px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-subtle);
+}
+
+.emptyState,
+.errorBox {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--space-2);
+  padding: var(--space-4);
+}
+
+.emptyTitle {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.emptyBody {
+  margin: 0;
+  max-width: 44ch;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.errorBox {
+  border: 1px solid var(--status-alert);
+  border-radius: var(--radius-sm);
+  color: var(--status-alert);
+}
+
+.tableWrap {
+  max-height: 300px;
+  overflow: auto;
+}
+
+.summaryTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.summaryTable th,
+.summaryTable td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border-default);
+  text-align: left;
+}
+
+.summaryTable thead th {
+  background-color: var(--bg-subtle);
+  position: sticky;
+  top: 0;
+}

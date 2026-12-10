@@ -1,0 +1,178 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap");
+
+:root {
+  --ql-bg-canvas: #F8FAFC;
+  --ql-bg-surface: #FFFFFF;
+  --ql-bg-subtle: #F1F5F9;
+  --ql-border: #CBD5E1;
+  --ql-text-primary: #0F172A;
+  --ql-text-secondary: #475569;
+  --ql-accent: #1D4ED8;
+  --ql-accent-text: #FFFFFF;
+  --ql-healthy: #15803D;
+  --ql-font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --ql-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+body.quarto-dark {
+  --ql-bg-canvas: #0B0F14;
+  --ql-bg-surface: #121821;
+  --ql-bg-subtle: #1A222E;
+  --ql-border: #263140;
+  --ql-text-primary: #F1F5F9;
+  --ql-text-secondary: #94A3B8;
+  --ql-accent: #60A5FA;
+  --ql-accent-text: #0B0F14;
+  --ql-healthy: #4ADE80;
+}
+
+body {
+  background-color: var(--ql-bg-canvas);
+  color: var(--ql-text-primary);
+  font-family: var(--ql-font-sans);
+}
+
+main.content {
+  max-width: 68ch;
+}
+
+code,
+pre,
+table td,
+.mono-num {
+  font-family: var(--ql-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hero & Verification Strip (Screen 1) */
+.ql-hero {
+  background-color: var(--ql-bg-surface);
+  border: 1px solid var(--ql-border);
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.ql-hero h1 {
+  margin-top: 0;
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 600;
+}
+
+.ql-subtitle {
+  color: var(--ql-text-secondary);
+  margin-bottom: 16px;
+}
+
+.ql-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.ql-badge {
+  font-family: var(--ql-font-mono);
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background-color: var(--ql-bg-subtle);
+  border: 1px solid var(--ql-border);
+  color: var(--ql-healthy);
+  font-weight: 500;
+}
+
+.ql-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ql-btn-primary,
+.ql-btn-secondary {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none !important;
+}
+
+.ql-btn-primary {
+  background-color: var(--ql-accent);
+  color: var(--ql-accent-text) !important;
+}
+
+.ql-btn-secondary {
+  background-color: var(--ql-bg-subtle);
+  border: 1px solid var(--ql-border);
+  color: var(--ql-text-primary) !important;
+}
+
+/* 2x2 Study Grid (Desktop) -> 1-col (Tablet/Mobile) */
+.ql-study-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 20px 0 28px 0;
+}
+
+@media (max-width: 991px) {
+  .ql-study-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ql-study-card {
+  background-color: var(--ql-bg-surface);
+  border: 1px solid var(--ql-border);
+  border-radius: 8px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ql-study-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--ql-font-mono);
+  font-size: 12px;
+  color: var(--ql-text-secondary);
+}
+
+.ql-pill-live {
+  color: var(--ql-healthy);
+  border: 1px solid var(--ql-healthy);
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.ql-study-card h3 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+}
+
+.ql-study-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ql-text-secondary);
+}
+
+.ql-card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--ql-border);
+  font-size: 13px;
+  font-weight: 500;
+}

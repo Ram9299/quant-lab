@@ -1,0 +1,98 @@
+---
+title: ""
+pagetitle: "Quant Lab — Research Hub"
+toc: false
+page-layout: full
+---
+
+::: {.ql-hero}
+# Open-Source Quantitative Research & Backtesting Lab
+
+Modular market data, bias-hardened event-driven backtesting, and live paper-trading telemetry—open-source and reproducible down to the commit. {.ql-subtitle}
+
+::: {.ql-badges}
+[Look-Ahead Canary: 100% Pass]{.ql-badge}
+[Cost Reconciliation: <1e-6 USD]{.ql-badge}
+[Core Coverage: >=80%]{.ql-badge}
+:::
+
+::: {.ql-cta-row}
+[Open Live Telemetry](http://localhost:5173){.ql-btn-primary target="_blank"}
+[Browse Studies](#research-studies){.ql-btn-secondary}
+:::
+:::
+
+## Research Studies {#research-studies}
+
+::: {.ql-study-grid}
+::: {.ql-study-card}
+::: {.ql-study-meta}
+STUDY 01 · EQUITIES [PAPER-LIVE READY]{.ql-pill-live}
+:::
+
+### Cointegrated Equities Pairs Trading (KO / PEP)
+
+Engle-Granger & Johansen cointegration with Ornstein-Uhlenbeck half-life mean-reversion sizing under strict point-in-time friction modeling.
+
+::: {.ql-card-links}
+[Read Memo →](pairs-trading.html)
+[Notebook (.ipynb)](pairs-trading.ipynb)
+[Tear Sheet JSON](tearsheets/pairs-trading.json){target="_blank"}
+:::
+:::
+
+::: {.ql-study-card}
+::: {.ql-study-meta}
+STUDY 02 · VOLATILITY / MACRO · OOS VALIDATED
+:::
+
+### Volatility Regimes (GARCH vs. HMM Targeting)
+
+Compares conditional GARCH(1,1) forecasts against 2-state Hidden Markov Model regime probabilities for dynamic volatility targeting.
+
+::: {.ql-card-links}
+[Read Memo →](volatility-regimes.html)
+[Notebook (.ipynb)](volatility-regimes.ipynb)
+[Tear Sheet JSON](tearsheets/volatility-regimes.json){target="_blank"}
+:::
+:::
+
+::: {.ql-study-card}
+::: {.ql-study-meta}
+STUDY 03 · CRYPTO L2 MICROSTRUCTURE · OOS VALIDATED
+:::
+
+### L2 Order-Book Imbalance Drift
+
+Measures short-horizon mid-price drift conditional on multi-level order-book imbalance (OFI) with maker/taker fee and spread impact accounting.
+
+::: {.ql-card-links}
+[Read Memo →](l2-orderbook-imbalance.html)
+[Notebook (.ipynb)](l2-orderbook-imbalance.ipynb)
+[Tear Sheet JSON](tearsheets/l2-orderbook-imbalance.json){target="_blank"}
+:::
+:::
+
+::: {.ql-study-card}
+::: {.ql-study-meta}
+STUDY 04 · MULTI-ASSET ALLOCATION · OOS VALIDATED
+:::
+
+### Hierarchical Risk Parity vs. Mean-Variance OOS
+
+Evaluates out-of-sample stability, turnover, and cost drag of Lopez de Prado's HRP clustering allocation against classical Markowitz optimization.
+
+::: {.ql-card-links}
+[Read Memo →](hrp-allocation.html)
+[Notebook (.ipynb)](hrp-allocation.ipynb)
+[Tear Sheet JSON](tearsheets/hrp-allocation.json){target="_blank"}
+:::
+:::
+:::
+
+## Local Reproducibility Quickstart
+
+```bash
+git clone [https://github.com/your-org/quant-lab.git](https://github.com/your-org/quant-lab.git) && cd quant-lab
+python -m quantlab.data.etl run --source yahoo --symbols KO,PEP --start 2018-01-01 --end 2025-12-31
+pytest --cov=src/quantlab --cov-fail-under=80 -v
