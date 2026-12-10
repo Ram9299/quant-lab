@@ -6,6 +6,10 @@ on:
   pull_request:
   workflow_dispatch:
 
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
 jobs:
   quality-and-bias-gates:
     runs-on: ubuntu-latest
@@ -35,24 +39,35 @@ jobs:
       - name: Verify OpenAPI Spec Export
         run: python -c "import json; from quantlab.main import app; open('docs/openapi.json', 'w').write(json.dumps(app.openapi(), indent=2))"
 
-  publish-portal:
+  build-portal:
     needs: quality-and-bias-gates
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: quarto-dev/quarto-actions/setup@v2
+      - name: Render Publication Hub
+        run: quarto render notebooks/ --output-dir _site
+      - name: Upload Pages Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          name: github-pages
+          path: notebooks/_site
+
+  deploy-portal:
+    needs: build-portal
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: quarto-dev/quarto-actions/setup@v2
-      - name: Render Publication Hub
-        run: quarto render notebooks/ --output-dir _site
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: notebooks/_site
-      - id: deployment
+      - name: Deploy to GitHub Pages
+        id: deployment
         uses: actions/deploy-pages@v4
