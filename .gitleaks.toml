@@ -1,0 +1,10 @@
+title = "QuantLab Gitleaks Config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Allow synthetic secret-redaction test strings in unit tests"
+paths = [
+    '''^tests/unit/test_ai_and_studies\.py$''',
+]
